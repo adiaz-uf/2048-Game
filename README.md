@@ -40,9 +40,10 @@ The game features a clean, modern UI with:
 - Header with score display
 - Centered game board with shadow effects
 
-<img width="2596" height="1489" alt="image" src="https://github.com/user-attachments/assets/dc9fb574-aadc-4ffb-a8d7-9d24b151549c" />
-<img width="430" height="935" alt="image" src="https://github.com/user-attachments/assets/4bdfc730-465e-44c1-8cd1-a92d4ab84fa3" />
-
+<p align="left">
+  <img width="68%" alt="Desktop view" src="https://github.com/user-attachments/assets/dc9fb574-aadc-4ffb-a8d7-9d24b151549c" />
+  <img width="18%" alt="Mobile view" src="https://github.com/user-attachments/assets/4bdfc730-465e-44c1-8cd1-a92d4ab84fa3" />
+</p>
 
 
 ## 🚀 Getting Started
