@@ -1,0 +1,126 @@
+
+.tile {
+   position: absolute;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background-color: var(--color-grid-empty);
+   border-radius: 10px;
+   box-shadow: 0 4px 5px rgba(0, 0, 0, 0.18);
+   font-size: 2.5em;
+   font-weight: bold;
+   
+   /* Size: calc based on container */
+   width: calc((100% - 50px) / 4);
+   height: calc((100% - 50px) / 4);
+   
+   /* Position based on row/col */
+   top: calc(var(--tile-row) * (calc((100% - 50px) / 4) + 10px) + 10px);
+   left: calc(var(--tile-col) * (calc((100% - 50px) / 4) + 10px) + 10px);
+   
+   transition: top 0.12s ease-out,
+               left 0.12s ease-out,
+               transform 0.15s ease-in-out,
+               background-color 0.12s ease-out,
+               color 0.12s ease-out;
+}
+
+.tile-empty {
+   box-shadow: none;
+   z-index: 1;
+}
+
+.tile:not(.tile-empty) {
+   z-index: 2;
+}
+
+/* Ghost tiles for slide animation */
+.tile-ghost {
+   z-index: 3;
+   transition: top 0.12s ease-out,
+               left 0.12s ease-out;
+}
+
+/* Animación para nuevas tiles */
+.tile-new {
+   animation: tile-appear 0.2s ease-out;
+}
+
+@keyframes tile-appear {
+   0% {
+      transform: scale(0);
+      opacity: 0;
+   }
+   50% {
+      transform: scale(1.2);
+   }
+   100% {
+      transform: scale(1);
+      opacity: 1;
+   }
+}
+
+/* Animación para tiles mergeadas */
+.tile-merged {
+   animation: tile-merge 0.4s ease-out;
+}
+
+@keyframes tile-merge {
+   0% {
+      transform: scale(1);
+   }
+   50% {
+      transform: scale(1.3);
+   }
+   100% {
+      transform: scale(1);
+   }
+}
+
+.tile-2 {
+   background-color: var(--color-tile-2);
+   color: var(--color-text);
+}
+
+.tile-4 {
+   background-color: var(--color-tile-4);
+   color: var(--color-text);
+}
+
+.tile-8 {
+   background-color: var(--color-tile-8);
+}
+
+.tile-16 {
+   background-color: var(--color-tile-16);
+}
+
+.tile-32 {
+   background-color: var(--color-tile-32);
+}
+
+.tile-64 {
+   background-color: var(--color-tile-64);
+   color: var(--color-text-light)
+}
+
+.tile-128 {
+   background-color: var(--color-tile-128);
+}
+
+.tile-256 {
+   background-color: var(--color-tile-256);
+}
+
+.tile-512 {
+   background-color: var(--color-tile-512);
+}
+
+.tile-1024 {
+   background-color: var(--color-tile-1024);
+}
+
+.tile-2048 {
+   background-color: var(--color-tile-2048);
+}
+

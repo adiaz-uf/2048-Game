@@ -1,0 +1,262 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+:root {
+    --color-background: #F8F8F8;
+    --color-primary: #FFC72C;
+    --color-secondary-bg: #EFEFEF;
+    --color-text: #333333; 
+    --color-text-light: #FFFFFF;
+
+    --color-grid-empty: #ffedbb;
+    --color-tile-2: #EEE4DA;
+    --color-tile-4: #fcc996;
+    --color-tile-8: #F2B179;
+    --color-tile-16: #F59563;
+    --color-tile-32: #ED6F49;
+    --color-tile-64: #F65E3B;
+    --color-tile-128: #EDC850;
+    --color-tile-256: #EDC53F;
+    --color-tile-512: #EDC22E;
+    --color-tile-1024: #333333;
+    --color-tile-2048: #000000;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styling*/
+.app-header {
+    width: 100%;
+    padding: 15px 0;
+    
+    background-color: var(--color-secondary-bg); 
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+
+.header-content {
+    max-width: 100%; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.header-helper {
+    width: 100%;
+}
+
+.game-title {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+    margin-left: 0.5em;
+    text-align: center;
+    width: 100%;
+}
+
+/* Score Boxes */
+.score-container {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    padding-right: 3em;
+    justify-content: end;
+}
+
+.score-box {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.score-box .label {
+    font-size: 0.7em;
+    font-weight: 600;
+    margin: 0 0 2px 0;
+    opacity: 0.8;
+}
+
+.score-box .value {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Main Content Area */
+.app-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.game-over-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(238, 228, 218, 0.73);
+    display: none; /* Hidden by default, shown via JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border: rgba(0, 0, 0, 1);
+    animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.game-over-message-box {
+    background-color: #f9f6f2;
+    padding: 30px 90px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-over-message {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.final-score-message {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.final-score {
+    font-size: 2.5em;
+    margin-top: 0.8em;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.8em;
+}
+    
+
+/* Game Board Container */
+.game-container {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    background-color: var(--color-primary);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.new-game-button {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.new-game-button:hover {
+    background-color: #e5b328;
+}
+
+/* Footer */
+.app-footer {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-secondary-bg);
+    border-top: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 0.8em;
+    color: #999999;
+    margin: 0;
+}
+
+.footer-link {
+    font-size: 1em;
+    color: #999999;
+    margin: 0;
+}
+
+/* Responsiveness (Mobile Adjustments) */
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .header-helper {
+        width: 0%;
+        background-color: #000000;
+    }
+    
+    .game-title {
+        font-size: 2.5em;
+        text-align: start;
+        margin-left: 0;
+    }
+    
+    .score-container {
+        width: 100%;
+        padding-right: 1em;
+        margin: 0;
+        gap: 0.5em;
+    }
+
+    .score-box {
+        padding: 8px 10px;
+        min-width: 70px;
+    }
+
+    .score-box .label {
+        font-size: 0.6em;
+        font-weight: 600;
+        opacity: 0.8;
+    }
+}

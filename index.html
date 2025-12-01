@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048</title>
+    <link rel="stylesheet" href="css/styles.css"> 
+    <link rel="stylesheet" href="css/board.css"> 
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="header-helper"></div>
+            <h1 class="game-title">2048</h1>
+            <div class="score-container">
+                <div class="score-box current-score">
+                    <p class="label">SCORE</p>
+                    <p class="value">0</p>
+                </div>
+                <div class="score-box best-score">
+                    <p class="label">BEST</p>
+                    <p class="value">0</p>
+                </div>
+            </div>
+        </div>
+
+    </header>
+    
+    <main class="app-main">
+        <div class="game-over-container">
+            <div class="game-over-message-box">
+                <p class="game-over-message">Game Over!</p>
+                <span class="final-score-message">Your final score is </span>
+                <span class="final-score">0</span>
+                <button class="new-game-button">New Game</button>
+            </div>
+        </div>
+        <div id="game-container" class="game-container">
+        </div>
+        
+        <button class="new-game-button">New Game</button>
+    </main>
+
+    <footer class="app-footer">
+        <p class="footer-text">
+            Built with 💛 by <a class="footer-link" href="https://github.com/adiaz-uf">adiaz-uf</a>
+        </p>
+    </footer>
+
+    <script type="module" src="js/game_logic.js"></script>
+    <script type="module" src="js/event_handler.js"></script>
+</body>
+</html>
